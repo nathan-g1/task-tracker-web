@@ -25,7 +25,7 @@ const AddTaskModal = ({ onAdd, adding = false, apiError = null }, ref) => {
       setTitle("");
       inputRef.current?.focus();
     } catch (_) {
-      // error surfaced via apiError
+      console.log("Add task failed", _);
     }
   };
 

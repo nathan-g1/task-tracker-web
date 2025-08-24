@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 
 const API_URL = "http://localhost:5182/api/Tasks";
 
@@ -13,7 +13,7 @@ export default function useTasks() {
   const [isAdding, setIsAdding] = useState(false);
   const [completingId, setCompletingId] = useState(null);
 
-  const fetchTasks = async (p = page, ps = pageSize) => {
+  const fetchTasks = useCallback(async (p = page, ps = pageSize) => {
     setLoading(true);
     setError(null);
     try {
@@ -29,7 +29,7 @@ export default function useTasks() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [page, pageSize]);
 
   const addTask = async (title) => {
     setIsAdding(true);
@@ -67,7 +67,7 @@ export default function useTasks() {
     }
   };
 
-  useEffect(() => { fetchTasks(); }, [page, pageSize]);
+  useEffect(() => { fetchTasks(); }, [fetchTasks]);
 
   return {
     tasks,
